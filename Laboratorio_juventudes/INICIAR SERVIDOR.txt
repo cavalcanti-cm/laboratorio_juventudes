@@ -1,0 +1,4 @@
+1. Abrir pasta PROTOTIPO
+2. Digitar cmd na barra da pasta
+3. Rodar: .\node.exe server\server.js
+4. Abrir navegador em http://localhost:4000

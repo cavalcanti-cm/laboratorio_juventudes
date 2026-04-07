@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Leis</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>...</header>
+
+<section class="conteudo">
+<h2>Seus direitos</h2>
+
+<div class="card">
+<h3>Lei Maria da Penha</h3>
+<p>Protege mulheres contra violência doméstica.</p>
+<button onclick="toggle(this)">Ver mais</button>
+<p class="extra" style="display:none;">
+Garante medidas protetivas, afastamento do agressor e apoio policial.
+</p>
+</div>
+
+<div class="card">
+<h3>Lei do Feminicídio</h3>
+<p>Crime hediondo com pena maior.</p>
+<button onclick="toggle(this)">Ver mais</button>
+<p class="extra" style="display:none;">
+Homicídio contra mulher por condição de gênero.
+</p>
+</div>
+
+</section>
+
+<script>
+function toggle(btn){
+  const p = btn.nextElementSibling;
+  p.style.display = p.style.display === "none" ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

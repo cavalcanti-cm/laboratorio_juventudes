@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Teste Vocacional</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>...</header>
+
+<section class="conteudo">
+<h2>Teste Vocacional</h2>
+
+<p>1. Você gosta de tecnologia?</p>
+<button onclick="responder('ti')">Sim</button>
+<button onclick="responder('outro')">Não</button>
+
+<p>2. Gosta de cuidar de pessoas?</p>
+<button onclick="responder('saude')">Sim</button>
+<button onclick="responder('outro')">Não</button>
+
+<p>3. Gosta de organizar e liderar?</p>
+<button onclick="responder('adm')">Sim</button>
+<button onclick="responder('outro')">Não</button>
+
+<h3 id="resultado"></h3>
+</section>
+
+<script>
+let pontos = {ti:0, saude:0, adm:0};
+
+function responder(area){
+  if(pontos[area] !== undefined){
+    pontos[area]++;
+  }
+
+  const maior = Object.keys(pontos).reduce((a,b)=> pontos[a]>pontos[b]?a:b);
+
+  let texto = "";
+  if(maior==="ti") texto="Área de Tecnologia 💻";
+  if(maior==="saude") texto="Área da Saúde 🏥";
+  if(maior==="adm") texto="Administração 📊";
+
+  document.getElementById("resultado").innerText = texto;
+}
+</script>
+
+</body>
+</html>

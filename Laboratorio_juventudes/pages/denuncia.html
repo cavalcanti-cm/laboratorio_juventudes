@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Denúncia</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body onload="protegerPaginaUsuario(); initMapaDenuncia();">
+
+<div class="auth-container">
+  <div class="auth-box">
+
+    <h2>🚨 Fazer denúncia</h2>
+    <p>Descreva o ocorrido e marque o local no mapa</p>
+
+    <textarea id="descricao" placeholder="✍️ Descreva o ocorrido"></textarea>
+
+    <div id="mapa"></div>
+
+    <button onclick="enviarDenuncia()">Enviar denúncia</button>
+    <div id="resultado-denuncia"></div>
+
+  </div>
+</div>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

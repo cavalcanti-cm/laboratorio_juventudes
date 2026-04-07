@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rede de Apoio - Elas Seguras</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<header>
+  <h1>ELAS SEGURAS</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="#" onclick="verificarLogin('vagas.html')">Vagas</a>
+    <a href="#" onclick="verificarLogin('cursos.html')">Cursos</a>
+    <a href="#" onclick="verificarLogin('creches.html')">Creches</a>
+    <a class="active" href="#">Rede de Apoio</a>
+    <a href="delegacias.html">Delegacias</a>
+    <a class="login" href="login-usuario.html">Entrar</a>
+    <button onclick="logout()" class="logout">Sair</button>
+  </nav>
+</header>
+
+<section class="conteudo">
+  <h2>Rede de Apoio</h2>
+  <button onclick="centralizarUsuario()">📍 Minha localização</button>
+  <div id="mapa"></div>
+  <ul id="listaLocais"></ul>
+</section>
+
+<script src="../js/script.js"></script>
+
+<script>
+const map = L.map('mapa').setView([-9.665, -35.735], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+const locais = [
+  {nome: "Centro de Referência da Mulher", coords: [-9.666, -35.736]},
+  {nome: "Casa de Acolhimento", coords: [-9.663, -35.732]},
+  {nome: "Apoio Psicológico Municipal", coords: [-9.668, -35.738]}
+];
+
+const lista = document.getElementById("listaLocais");
+
+locais.forEach(local => {
+  const marker = L.marker(local.coords).addTo(map).bindPopup(local.nome);
+
+  const li = document.createElement("li");
+  li.textContent = local.nome;
+
+  li.onclick = () => {
+    map.setView(local.coords, 15);
+    marker.openPopup();
+  };
+
+  lista.appendChild(li);
+});
+
+function centralizarUsuario() {
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude, longitude} = pos.coords;
+    map.setView([latitude, longitude], 14);
+    L.marker([latitude, longitude]).addTo(map).bindPopup("Você está aqui").openPopup();
+  });
+}
+</script>
+
+</body>
+</html>

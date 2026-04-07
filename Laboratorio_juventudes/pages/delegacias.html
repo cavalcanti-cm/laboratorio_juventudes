@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delegacias - Elas Seguras</title>
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>ELAS SEGURAS</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="#" onclick="verificarLogin('vagas.html')">Vagas</a>
+    <a href="#" onclick="verificarLogin('cursos.html')">Cursos</a>
+    <a href="#" onclick="verificarLogin('creches.html')">Creches</a>
+    <a href="#" onclick="verificarLogin('apoio.html')">Rede de Apoio</a>
+    <a class="active" href="#">Delegacias</a>
+    <a href="#" onclick="verificarLogin('educacao-assedio.html')">Educação</a>
+    <a class="login" href="login-usuario.html">Entrar</a>
+    <button onclick="logout()" class="logout">Sair</button>
+  </nav>
+</header>
+
+<section class="conteudo">
+  <h2>📍 Delegacias Próximas</h2>
+
+  <p style="margin-bottom:15px; color:#555;">
+    Encontre delegacias especializadas próximas de você para buscar ajuda.
+  </p>
+
+  <button class="btn-mapa" onclick="mostrarMapa('delegacias')">
+    🗺️ Mostrar Delegacias
+  </button>
+
+  <div id="mapa"></div>
+
+  <h3 style="margin-top:25px;">📋 Lista de locais</h3>
+  <ul id="listaLocais"></ul>
+</section>
+
+<button onclick="usarMinhaLocalizacao()" class="btn-candidatar">
+  📍 Usar minha localização
+</button>
+
+<script>
+  // Inicializa o mapa
+  const map = L.map('mapa').setView([-9.665994, -35.735], 13); // exemplo Maceió
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Lista de locais
+const locais = [
+  {nome: "Delegacia da Mulher", coords: [-9.668, -35.736], destaque: true},
+
+  {nome: "Delegacia Especial de Crimes contra Vulneráveis", coords: [-9.665994, -35.735]},
+  {nome: "Delegacia de Homicídios e Proteção à Pessoa", coords: [-9.662, -35.732]},
+  {nome: "4º Distrito Policial da Capital", coords: [-9.670, -35.740]},
+  {nome: "5º Distrito Policial da Capital", coords: [-9.664, -35.738]}
+];
+
+  // Adiciona marcadores no mapa e lista
+  const listaEl = document.getElementById("listaLocais");
+  locais.forEach(local => {
+    L.marker(local.coords).addTo(map).bindPopup(`<b>${local.nome}</b>`);
+
+    const li = document.createElement("li");
+    li.textContent = local.nome;
+    listaEl.appendChild(li);
+  });
+</script>
+
+
+<footer>
+  <p>© 2025 Elas Seguras</p>
+  <a href="privacidade.html">Política de Privacidade</a>
+</footer>
+
+<!-- VLibras -->
+<div vw class="enabled">
+  <div vw-access-button></div>
+  <div vw-plugin-wrapper></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cursos - Elas Seguras</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💜 Elas Seguras</div>
+
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="vagas.html">Vagas</a>
+    <a href="cursos.html" class="active">Cursos</a>
+    <a href="creches.html">Creches</a>
+    <a href="apoio.html">Rede de Apoio</a>
+    <a href="delegacias.html">Delegacias</a>
+  </nav>
+
+  <div class="perfil">👩 Camila ⚙️</div>
+</header>
+
+<section class="sobre">
+  <h2>Cursos disponíveis</h2>
+
+  <p>
+    Os cursos oferecidos pelas empresas e instituições parceiras do 
+    <strong>Elas Seguras</strong> são gratuitos ou subsidiados, voltados para mulheres 
+    que desejam se capacitar e conquistar novas oportunidades no mercado de trabalho.
+  </p>
+
+  <!-- 🔍 BUSCA BONITA -->
+  <input 
+    id="busca-curso" 
+    class="input-busca"
+    placeholder="🔍 Buscar curso..."
+  >
+
+  <!-- 📚 LISTA -->
+  <div id="listaCursos" class="cards"></div>
+</section>
+
+<footer>
+  <p>© 2025 Elas Seguras | Política de Privacidade</p>
+</footer>
+
+<!-- 🧾 MODAL (DETALHES DO CURSO) -->
+<div id="modal-curso" class="modal">
+  <div class="modal-content" id="modal-conteudo-curso"></div>
+</div>
+
+<!-- SCRIPT GLOBAL -->
+<script src="../js/script.js"></script>
+
+</body>
+</html>

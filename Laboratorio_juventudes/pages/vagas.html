@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Vagas - Elas Seguras</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">💜 Elas Seguras</div>
+
+  <nav class="menu">
+    <a href="../index.html">Home</a>
+    <a href="vagas.html" class="active">Vagas</a>
+    <a href="cursos.html">Cursos</a>
+    <a href="creches.html">Creches</a>
+    <a href="apoio.html">Rede de Apoio</a>
+    <a href="delegacias.html">Delegacias</a>
+  </nav>
+
+  <div class="perfil">👩 Camila ⚙️</div>
+</header>
+
+<section class="sobre">
+  <h2>Vagas disponíveis</h2>
+
+  <p class="descricao">
+    Aqui você encontra oportunidades de emprego oferecidas por empresas parceiras da plataforma.
+    As vagas são voltadas especialmente para mulheres em busca de recolocação profissional e
+    independência financeira.
+  </p>
+</section>
+
+<div class="filtros">
+  <input type="text" id="busca" placeholder="Buscar vaga..." oninput="filtrarVagas()">
+
+  <select id="filtro-cidade" onchange="filtrarVagas()">
+    <option value="">Todas cidades</option>
+    <option value="Maceió">Maceió</option>
+    <option value="Arapiraca">Arapiraca</option>
+    <option value="Rio Largo">Rio Largo</option>
+  </select>
+</div>
+
+<!-- LISTA DE VAGAS -->
+<section class="vagas-container">
+  <div id="lista-vagas" class="cards"></div>
+</section>
+
+<footer>
+  <p>© 2025 Elas Seguras | Política de Privacidade</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal-vaga" class="modal">
+  <div class="modal-box">
+    <div id="modal-conteudo"></div>
+  </div>
+</div>
+
+<div id="modal-vaga" class="modal" onclick="fecharModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div id="modal-conteudo"></div>
+  </div>
+</div>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elas Seguras</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💜 Elas Seguras</div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="pages/vagas.html" onclick="return verificarLogin(event, 'pages/vagas.html')">Vagas</a>
+    <a href="pages/cursos.html" onclick="return verificarLogin(event, 'pages/cursos.html')">Cursos</a>
+    <a href="pages/creches.html" onclick="return verificarLogin(event, 'pages/creches.html')">Creches</a>
+    <a href="pages/apoio.html" onclick="return verificarLogin(event, 'pages/apoio.html')">Rede de Apoio</a>
+    <a href="pages/delegacias.html" onclick="return verificarLogin(event, 'pages/delegacias.html')">Delegacias</a>
+     <a href="pages/educacao-assedio.html" onclick="return verificarLogin(event, 'pages/educacao-assedio.html')">Educação</a>
+  </nav>
+
+  <div class="perfil">
+    👩 Camila ⚙️
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h2>Proteção, apoio e oportunidades para mulheres</h2>
+    <p>Denuncie assédio, encontre ajuda e oportunidades de trabalho.</p>
+
+    <div class="botoes">
+      <button onclick="verificarLoginDireto('pages/denuncia.html')">🚨 Fazer denúncia</button>
+      <button class="emergencia" onclick="ligarEmergencia()">🚨 Emergência</button>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="assets/ilustração_de_apoio.png" alt="Ilustração de apoio">
+  </div>
+</section>
+
+<!-- COMO AJUDAR -->
+<section class="sobre">
+  <h2>Como podemos ajudar</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <img src="assets/icon-denuncia.png" class="icon-img" alt="Ícone denúncia">
+      <h3>Denúncia segura</h3>
+      <p>Registre casos de assédio de forma anônima e segura.</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/icon-apoio.png" class="icon-img" alt="Ícone rede de apoio">
+      <h3>Rede de apoio</h3>
+      <p>Encontre apoio psicológico e apoio social.</p>
+    </div>
+
+    <div class="card">
+      <img src="assets/icon-oportunidades.png" class="icon-img" alt="Ícone oportunidades">
+      <h3>Oportunidades</h3>
+      <p>Acesse vagas de emprego e cursos profissionalizantes.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2025 Elas Seguras</p>
+  <a href="#">Política de Privacidade</a>
+</footer>
+
+<script src="js/script.js"></script>
+
+<script>
+// LOGIN
+function verificarLogin(event, destino) {
+  const usuario = localStorage.getItem("telefoneUsuario");
+  if (!usuario) {
+    event.preventDefault();
+    alert("Você precisa estar logado!");
+    window.location.href = "pages/login-usuario.html";
+    return false;
+  }
+  return true;
+}
+
+function verificarLoginDireto(destino) {
+  const usuario = localStorage.getItem("telefoneUsuario");
+  if (!usuario) {
+    alert("Você precisa estar logado!");
+    window.location.href = "pages/login-usuario.html";
+    return;
+  }
+  window.location.href = destino;
+}
+
+function ligarEmergencia() {
+  alert("Ligue imediatamente para 190, 180 ou 192.");
+}
+</script>
+
+</body>
+</html>
